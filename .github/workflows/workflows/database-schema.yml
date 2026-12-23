@@ -1,0 +1,17 @@
+name: Database Schema Check
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check SQL schema definitions
+        run: |
+          files=$(find . -name '*.sql' -not -path './.git/*')
+          if [ -n "$files" ]; then
+            grep -Ein 'CREATE TABLE|CREATE INDEX' $files || true
+          else
+            echo "No SQL files found."
+          fi
