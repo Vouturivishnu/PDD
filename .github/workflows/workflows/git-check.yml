@@ -1,0 +1,22 @@
+
+name: 09 - Git Repository Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  git:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Git information
+        run: |
+          git --version
+          git log -1 --oneline
+          git status --short
+          echo "Git repository check completed"
