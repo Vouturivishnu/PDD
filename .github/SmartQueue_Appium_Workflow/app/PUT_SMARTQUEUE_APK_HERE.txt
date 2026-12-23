@@ -1,0 +1,1 @@
+Place the SmartQueue Android APK here and configure APP_PATH=./app/SmartQueue.apk in .env.

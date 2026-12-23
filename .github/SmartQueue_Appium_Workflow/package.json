@@ -1,0 +1,22 @@
+{
+  "name": "smartqueue-appium-workflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "mocha \"tests/**/*.test.js\" --timeout 90000 --reporter spec",
+    "test:launch": "mocha \"tests/01-launch-permissions.test.js\" --timeout 90000",
+    "test:auth": "mocha \"tests/02-authentication.test.js\" --timeout 90000",
+    "test:discovery": "mocha \"tests/03-service-discovery.test.js\" --timeout 90000",
+    "test:queue": "mocha \"tests/04-queue-token.test.js\" --timeout 90000",
+    "test:tracking": "mocha \"tests/05-tracking-cancel.test.js\" --timeout 90000"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "webdriverio": "^9.12.0"
+  },
+  "devDependencies": {
+    "mocha": "^11.1.0",
+    "chai": "^5.1.2"
+  }
+}
