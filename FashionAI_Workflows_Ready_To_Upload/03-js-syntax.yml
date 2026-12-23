@@ -1,0 +1,23 @@
+name: FashionAI 03 JavaScript Syntax
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check frontend JavaScript syntax
+        shell: bash
+        run: |
+          mapfile -t files < <(find web_frontend -type f -name '*.js' -not -path '*/node_modules/*')
+          if [ "${#files[@]}" -eq 0 ]; then echo "No JavaScript files found"; exit 1; fi
+          for file in "${files[@]}"; do node --check "$file"; done

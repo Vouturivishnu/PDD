@@ -1,0 +1,14 @@
+name: FashionAI 60 FashionAI Project Structure Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: FashionAI Project Structure Check
+        shell: bash
+        run: |
+          test -d web_frontend && test -d backend && test -f web_frontend/package.json && test -f web_frontend/index.html

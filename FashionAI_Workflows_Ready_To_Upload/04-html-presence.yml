@@ -1,0 +1,18 @@
+name: FashionAI 04 HTML Entry Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify frontend entry files
+        run: |
+          test -f web_frontend/index.html
+          test -f web_frontend/package.json

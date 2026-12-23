@@ -1,0 +1,21 @@
+name: FashionAI 25 Authentication API Source Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source tree for authentication API
+        shell: bash
+        run: |
+          test -d web_frontend
+          test -d backend
+          find web_frontend backend -type f | sort | head -200
+          echo "Source tree available. This is a source-presence check, not a live feature test."

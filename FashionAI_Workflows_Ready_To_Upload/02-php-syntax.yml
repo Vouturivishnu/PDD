@@ -1,0 +1,25 @@
+name: FashionAI 02 PHP Syntax
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  php:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+      - name: Check backend folder
+        run: test -d backend
+      - name: Lint PHP files
+        shell: bash
+        run: |
+          mapfile -t files < <(find backend -type f -name '*.php')
+          if [ "${#files[@]}" -eq 0 ]; then echo "No PHP files found"; exit 1; fi
+          for file in "${files[@]}"; do php -l "$file"; done

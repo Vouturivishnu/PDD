@@ -1,0 +1,21 @@
+name: FashionAI 12 Frontend Package JSON Validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Frontend Package JSON Validation
+        shell: bash
+        run: |
+          node -e "const p=require('./web_frontend/package.json'); if(!p.scripts || !p.scripts.build) process.exit(1); console.log(p.name || 'frontend package valid')" 

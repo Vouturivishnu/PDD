@@ -1,0 +1,14 @@
+name: FashionAI 56 API HTTP Method Inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: API HTTP Method Inventory
+        shell: bash
+        run: |
+          grep -R -n -E '\$_(GET|POST|FILES|SERVER)' backend --include='*.php' || true

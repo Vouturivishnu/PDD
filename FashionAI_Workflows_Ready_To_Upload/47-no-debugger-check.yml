@@ -1,0 +1,14 @@
+name: FashionAI 47 No Debugger Statements Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: No Debugger Statements Check
+        shell: bash
+        run: |
+          if grep -R -n 'debugger;' web_frontend --include='*.js' --exclude-dir=node_modules; then exit 1; else echo 'No debugger statements'; fi

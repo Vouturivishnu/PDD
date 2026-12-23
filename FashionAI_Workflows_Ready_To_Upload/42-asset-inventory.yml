@@ -1,0 +1,14 @@
+name: FashionAI 42 3D Asset Inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 3D Asset Inventory
+        shell: bash
+        run: |
+          find web_frontend -type f \( -name '*.glb' -o -name '*.gltf' -o -name '*.png' -o -name '*.jpg' \) | head -100

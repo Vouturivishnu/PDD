@@ -1,0 +1,25 @@
+name: FashionAI 01 Web Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify frontend package
+        run: test -f web_frontend/package.json
+      - name: Install dependencies
+        working-directory: web_frontend
+        run: npm install
+      - name: Build Vite frontend
+        working-directory: web_frontend
+        run: npm run build

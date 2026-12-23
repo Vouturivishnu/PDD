@@ -1,0 +1,27 @@
+name: FashionAI 27 Selenium Regression Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Verify Selenium suite exists
+        run: test -f SELENIUM_WEB_TESTING/package.json
+      - name: Install Selenium dependencies
+        working-directory: SELENIUM_WEB_TESTING
+        run: npm install
+      - name: Run Selenium suite
+        working-directory: SELENIUM_WEB_TESTING
+        env:
+          BASE_URL: ${{ secrets.FASHIONAI_TEST_URL }}
+          HEADLESS: "true"
+        run: |
+          if [ -z "$BASE_URL" ]; then echo "Set FASHIONAI_TEST_URL to a deployed test website"; exit 1; fi
+          npm test

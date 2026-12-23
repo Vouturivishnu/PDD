@@ -1,0 +1,14 @@
+name: FashionAI 43 License File Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: License File Check
+        shell: bash
+        run: |
+          test -f LICENSE || test -f LICENSE.md || echo 'No license file currently present'

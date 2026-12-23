@@ -1,0 +1,14 @@
+name: FashionAI 35 JavaScript Module Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: JavaScript Module Check
+        shell: bash
+        run: |
+          node -e "const p=require('./web_frontend/package.json'); console.log(p.type || 'commonjs')"

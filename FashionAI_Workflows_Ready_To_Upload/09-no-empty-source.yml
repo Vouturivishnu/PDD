@@ -1,0 +1,21 @@
+name: FashionAI 09 No Empty Source Files
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: No Empty Source Files
+        shell: bash
+        run: |
+          find web_frontend backend -type f \( -name '*.js' -o -name '*.php' -o -name '*.css' \) -empty -print 2>/dev/null

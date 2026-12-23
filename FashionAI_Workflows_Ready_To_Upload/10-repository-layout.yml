@@ -1,0 +1,21 @@
+name: FashionAI 10 Repository Layout Validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Repository Layout Validation
+        shell: bash
+        run: |
+          test -d web_frontend && test -d backend && test -f web_frontend/package.json && test -f web_frontend/index.html

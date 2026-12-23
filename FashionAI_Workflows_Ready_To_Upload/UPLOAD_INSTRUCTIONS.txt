@@ -1,0 +1,17 @@
+UPLOAD INSTRUCTIONS
+
+1. Extract this ZIP.
+2. Open this folder. It contains the 60 .yml workflow files directly.
+3. Open your GitHub repository -> .github -> workflows.
+4. Click Add file -> Upload files.
+5. Select all 60 .yml files from this folder and upload them.
+6. Commit changes.
+
+IMPORTANT:
+- Upload the .yml files directly into the existing .github/workflows folder.
+- Do not upload this outer folder as a nested directory.
+- A workflow only gets a green tick if its real checks pass.
+- Some workflows expect FashionAI paths such as web_frontend/ and backend/.
+  If your repository uses different paths, update the YAML first.
+- Appium requires the Android APK; Selenium requires its test package and
+  a configured test website; k6 requires an authorized staging URL.

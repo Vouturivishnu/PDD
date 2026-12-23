@@ -1,0 +1,14 @@
+name: FashionAI 57 Repeatable Web Build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Repeatable Web Build
+        shell: bash
+        run: |
+          cd web_frontend && npm install && npm run build

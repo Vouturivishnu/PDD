@@ -1,0 +1,14 @@
+name: FashionAI 46 Merge Conflict Marker Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Merge Conflict Marker Check
+        shell: bash
+        run: |
+          if grep -R -n -E '^(<<<<<<<|=======|>>>>>>>)' web_frontend backend --exclude-dir=node_modules; then exit 1; else echo 'No conflict markers found'; fi

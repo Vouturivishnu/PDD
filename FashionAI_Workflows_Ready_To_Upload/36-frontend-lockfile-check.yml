@@ -1,0 +1,14 @@
+name: FashionAI 36 Frontend Lockfile Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Frontend Lockfile Check
+        shell: bash
+        run: |
+          test -f web_frontend/package-lock.json

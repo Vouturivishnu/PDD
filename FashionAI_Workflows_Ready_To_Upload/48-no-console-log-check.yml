@@ -1,0 +1,14 @@
+name: FashionAI 48 Console Log Audit
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Console Log Audit
+        shell: bash
+        run: |
+          if grep -R -n 'console\.log' web_frontend/src --include='*.js' 2>/dev/null; then echo 'Review console logs'; else echo 'No console.log in src'; fi

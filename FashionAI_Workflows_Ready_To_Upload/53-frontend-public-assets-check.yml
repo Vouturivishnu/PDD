@@ -1,0 +1,14 @@
+name: FashionAI 53 Public Assets Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Public Assets Check
+        shell: bash
+        run: |
+          test -d web_frontend/public

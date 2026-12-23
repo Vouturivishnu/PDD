@@ -1,0 +1,14 @@
+name: FashionAI 49 PHP Risky Function Inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP Risky Function Inventory
+        shell: bash
+        run: |
+          grep -R -n -E 'eval\(|shell_exec\(|system\(' backend --include='*.php' || true

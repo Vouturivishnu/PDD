@@ -1,0 +1,21 @@
+name: FashionAI 07 No Private Key Files
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: No Private Key Files
+        shell: bash
+        run: |
+          if find . -type f \( -name '*.pem' -o -name '*.key' -o -name '*service-account*.json' \) -not -path './.git/*' | grep -q .; then echo 'Potential private key file found; review and remove secrets'; exit 1; else echo 'No obvious private key files found'; fi

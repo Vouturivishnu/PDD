@@ -1,0 +1,19 @@
+name: FashionAI 32 k6 Load Smoke Test
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+      - name: Run k6 test against authorized staging endpoint
+        env:
+          BASE_URL: ${{ secrets.FASHIONAI_STAGING_URL }}
+        run: |
+          if [ -z "$BASE_URL" ]; then echo "Set FASHIONAI_STAGING_URL to an authorized staging endpoint"; exit 1; fi
+          k6 run -e BASE_URL="$BASE_URL" LOAD_TESTING/scenarios/load.js

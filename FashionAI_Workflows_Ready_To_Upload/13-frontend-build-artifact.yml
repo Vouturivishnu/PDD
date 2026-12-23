@@ -1,0 +1,21 @@
+name: FashionAI 13 Frontend Build Artifact Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Frontend Build Artifact Check
+        shell: bash
+        run: |
+          cd web_frontend && npm install && npm run build && test -d dist && test -f dist/index.html

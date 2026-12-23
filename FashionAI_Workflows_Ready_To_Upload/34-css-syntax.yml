@@ -1,0 +1,14 @@
+name: FashionAI 34 CSS Source Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CSS Source Check
+        shell: bash
+        run: |
+          find web_frontend -type f -name '*.css' -print -quit | grep -q .

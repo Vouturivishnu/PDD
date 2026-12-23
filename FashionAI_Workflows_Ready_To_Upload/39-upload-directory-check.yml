@@ -1,0 +1,14 @@
+name: FashionAI 39 Upload Handling Source Check
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload Handling Source Check
+        shell: bash
+        run: |
+          find backend -type f -iname '*upload*' -print

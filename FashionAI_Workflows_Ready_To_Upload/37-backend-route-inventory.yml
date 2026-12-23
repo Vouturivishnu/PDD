@@ -1,0 +1,14 @@
+name: FashionAI 37 Backend Route Inventory
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Backend Route Inventory
+        shell: bash
+        run: |
+          find backend -type f -name '*.php' -print
