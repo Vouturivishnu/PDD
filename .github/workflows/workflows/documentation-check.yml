@@ -1,0 +1,21 @@
+
+name: 07 - Documentation Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  documentation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check documentation
+        run: |
+          count=$(find . -type f \( -iname "*.md" -o -iname "*.txt" \) | wc -l)
+          echo "Documentation files found: $count"
+          echo "Documentation check completed"
