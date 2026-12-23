@@ -1,0 +1,26 @@
+name: FashionAI Basic CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check repository files
+        run: |
+          echo "FashionAI repository checked out successfully"
+          ls -la
+
+      - name: Complete CI
+        run: echo "FashionAI Basic CI completed successfully"
