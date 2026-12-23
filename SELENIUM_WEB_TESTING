@@ -1,0 +1,14 @@
+
+{
+  "name": "fashionai-selenium-testing",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "mocha tests/*.test.js --timeout 30000"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.29.0",
+    "mocha": "^11.1.0",
+    "chai": "^5.1.2"
+  }
+}
