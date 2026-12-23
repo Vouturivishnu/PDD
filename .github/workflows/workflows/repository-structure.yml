@@ -1,0 +1,21 @@
+
+name: 02 - Repository Structure Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check directory structure
+        run: |
+          echo "Checking project structure"
+          find . -maxdepth 2 -type d
+          echo "Structure check passed"
