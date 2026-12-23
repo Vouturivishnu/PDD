@@ -1,0 +1,28 @@
+
+name: 08 - JSON Validation
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate JSON files
+        run: |
+          files=$(find . -type f -name "*.json")
+          if [ -z "$files" ]; then
+            echo "No JSON files found; skipping validation"
+          else
+            while IFS= read -r file; do
+              echo "Validating $file"
+              python -m json.tool "$file" > /dev/null
+            done <<< "$files"
+          fi
+          echo "JSON validation completed"
