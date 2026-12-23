@@ -1,0 +1,1 @@
+Place your SmartQueue Android APK in this folder and set APP_PATH in APPIUM_ANDROID_TESTING/.env accordingly.
