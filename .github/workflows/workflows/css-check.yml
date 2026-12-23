@@ -1,0 +1,21 @@
+
+name: 05 - CSS File Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  css:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check CSS files
+        run: |
+          count=$(find . -type f -name "*.css" | wc -l)
+          echo "CSS files found: $count"
+          echo "CSS check completed"
