@@ -1,0 +1,77 @@
+name: FashionAI Appium Android Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "APPIUM_ANDROID_TESTING/**"
+      - "android-app/**"
+      - ".github/workflows/fashionai-appium-android.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  appium-android:
+    name: Appium Android Emulator
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Android test project and APK
+        run: |
+          test -f APPIUM_ANDROID_TESTING/package.json || (echo "::error::Missing APPIUM_ANDROID_TESTING/package.json"; exit 1)
+          if [ ! -f android-app/FashionAI.apk ]; then
+            echo "::error::No android-app/FashionAI.apk found. FashionAI currently needs an actual Android APK/project to run native Appium tests. If you only have the web app, use Appium mobile-browser testing instead."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Appium test dependencies
+        working-directory: APPIUM_ANDROID_TESTING
+        run: npm ci
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Start Android emulator and run Appium
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: |
+            npm install --global appium
+            appium driver install uiautomator2
+            appium &
+            APPIUM_PID=$!
+            for i in $(seq 1 30); do
+              if curl -fsS http://127.0.0.1:4723/status >/dev/null; then break; fi
+              sleep 2
+            done
+            cd APPIUM_ANDROID_TESTING
+            APP_PATH="$GITHUB_WORKSPACE/android-app/FashionAI.apk" npm test
+            kill $APPIUM_PID || true
+
+      - name: Upload Appium reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashionai-appium-report
+          path: APPIUM_ANDROID_TESTING/reports/**
+          if-no-files-found: warn
+          retention-days: 14

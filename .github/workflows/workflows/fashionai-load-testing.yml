@@ -1,0 +1,52 @@
+name: FashionAI k6 Load Testing
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  k6:
+    name: FashionAI Authorized Staging Load Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check load test script
+        run: |
+          test -f LOAD_TESTING/scenarios/load.js || (echo "::error::Missing LOAD_TESTING/scenarios/load.js"; exit 1)
+
+      - name: Validate staging URL secret
+        env:
+          FASHIONAI_STAGING_URL: ${{ secrets.FASHIONAI_STAGING_URL }}
+        run: |
+          if [ -z "$FASHIONAI_STAGING_URL" ]; then
+            echo "::error::Add FASHIONAI_STAGING_URL in Settings > Secrets and variables > Actions. Use only a staging endpoint you own or are authorized to test."
+            exit 1
+          fi
+
+      - name: Install k6
+        uses: grafana/setup-k6-action@v1
+
+      - name: Run conservative load test
+        env:
+          BASE_URL: ${{ secrets.FASHIONAI_STAGING_URL }}
+        run: |
+          k6 run \
+            --summary-export=LOAD_TESTING/reports/fashionai-load-summary.json \
+            -e BASE_URL="$BASE_URL" \
+            LOAD_TESTING/scenarios/load.js
+
+      - name: Upload k6 report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashionai-k6-report
+          path: LOAD_TESTING/reports/fashionai-load-summary.json
+          if-no-files-found: warn
+          retention-days: 14

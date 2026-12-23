@@ -1,0 +1,85 @@
+name: FashionAI Web Build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "web_frontend/**"
+      - "backend/**"
+      - ".github/workflows/fashionai-web-build.yml"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-build:
+    name: FashionAI Vite Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check frontend project exists
+        run: |
+          if [ ! -f web_frontend/package.json ]; then
+            echo "::error::web_frontend/package.json was not found. Upload the FashionAI frontend source folder to the repository root."
+            exit 1
+          fi
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: web_frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: web_frontend
+        run: npm ci
+
+      - name: Build frontend
+        working-directory: web_frontend
+        run: npm run build
+
+      - name: Upload frontend build
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashionai-web-dist
+          path: web_frontend/dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  backend-php-check:
+    name: FashionAI PHP Backend Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check backend source exists
+        run: |
+          if [ ! -d backend ]; then
+            echo "::error::backend/ folder was not found. Upload the FashionAI PHP backend source."
+            exit 1
+          fi
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          tools: composer:v2
+
+      - name: Validate PHP syntax
+        shell: bash
+        run: |
+          mapfile -t files < <(find backend -type f -name '*.php')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "::error::No PHP files found under backend/."
+            exit 1
+          fi
+          for file in "${files[@]}"; do
+            php -l "$file"
+          done

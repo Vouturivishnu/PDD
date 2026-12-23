@@ -1,0 +1,74 @@
+name: FashionAI Selenium Web Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "web_frontend/**"
+      - "SELENIUM_WEB_TESTING/**"
+      - ".github/workflows/fashionai-selenium-web.yml"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  selenium:
+    name: Selenium Chrome End-to-End Smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify project folders
+        run: |
+          test -f web_frontend/package.json || (echo "::error::Missing web_frontend/package.json"; exit 1)
+          test -f SELENIUM_WEB_TESTING/package.json || (echo "::error::Missing SELENIUM_WEB_TESTING/package.json"; exit 1)
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build FashionAI frontend
+        working-directory: web_frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Set up Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Selenium test dependencies
+        working-directory: SELENIUM_WEB_TESTING
+        run: npm ci
+
+      - name: Serve built FashionAI website
+        run: |
+          npx --yes http-server web_frontend/dist -p 4173 -a 127.0.0.1 > /tmp/fashionai-web.log 2>&1 &
+          echo $! > /tmp/fashionai-web.pid
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:4173/ >/dev/null; then exit 0; fi
+            sleep 2
+          done
+          cat /tmp/fashionai-web.log
+          exit 1
+
+      - name: Run Selenium tests
+        working-directory: SELENIUM_WEB_TESTING
+        env:
+          BASE_URL: http://127.0.0.1:4173/
+          HEADLESS: "true"
+        run: npm test
+
+      - name: Upload Selenium reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fashionai-selenium-report
+          path: SELENIUM_WEB_TESTING/reports/**
+          if-no-files-found: warn
+          retention-days: 14
