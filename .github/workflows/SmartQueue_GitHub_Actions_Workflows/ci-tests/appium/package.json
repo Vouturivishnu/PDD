@@ -1,0 +1,12 @@
+{
+  "name": "smartqueue-appium-ci",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test-android.js"
+  },
+  "dependencies": {
+    "webdriverio": "^9.12.0"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "smartqueue-selenium-ci",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test-web.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.29.0"
+  }
+}
