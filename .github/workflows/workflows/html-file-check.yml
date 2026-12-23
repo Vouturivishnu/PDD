@@ -1,0 +1,21 @@
+
+name: 03 - HTML File Check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check HTML files
+        run: |
+          count=$(find . -type f -name "*.html" | wc -l)
+          echo "HTML files found: $count"
+          echo "HTML file check completed"
