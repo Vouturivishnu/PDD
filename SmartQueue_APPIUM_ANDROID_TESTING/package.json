@@ -1,0 +1,20 @@
+{
+  "name": "smartqueue-appium-android-testing",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "mocha \"tests/**/*.test.js\" --timeout 90000 --reporter spec",
+    "test:smoke": "mocha \"tests/01-launch.test.js\" --timeout 90000 --reporter spec",
+    "test:auth": "mocha \"tests/02-auth.test.js\" --timeout 90000 --reporter spec",
+    "test:queue": "mocha \"tests/03-queue.test.js\" --timeout 90000 --reporter spec"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "webdriverio": "^9.12.0"
+  },
+  "devDependencies": {
+    "mocha": "^11.1.0",
+    "chai": "^5.1.2"
+  }
+}

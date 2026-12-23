@@ -1,0 +1,1 @@
+Place SmartQueue.apk in this folder. Then set APP_PATH=./artifacts/SmartQueue.apk in .env.
